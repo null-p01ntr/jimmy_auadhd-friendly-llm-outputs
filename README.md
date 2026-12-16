@@ -1,4 +1,10 @@
-# auadhd-format
+<p align="center">
+  <img src="assets/brand/jimmy-logo.png" alt="Jimmy logo" width="140">
+</p>
+
+# Jimmy - AuADHD Friendly Output Formatter
+
+Psst... buddy, yes back to me
 
 Make coding agents answer in **short, scannable, visual blocks** instead of walls of prose.
 Serves a ready-made rules block and 4 scaffold templates over **MCP** and plain **HTTP**.
@@ -82,3 +88,9 @@ Node 22.18+ runs the TypeScript directly, so there is no build step. Decisions l
 ## License
 
 MIT
+
+---
+
+<p align="center">
+  <img src="assets/brand/jimmy-logo.png" alt="Jimmy logo" width="64">
+</p>
