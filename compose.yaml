@@ -5,9 +5,9 @@ services:
     environment:
       TOKEN: ${TOKEN:-}          # empty = open mode. Set in .env (never commit it).
       RATE_LIMIT: ${RATE_LIMIT:-60}
-    # Bound to localhost by default. Change to "8787:8787" for LAN access.
+    # Bound to localhost by default. Set BIND=<lan-ip> in .env for LAN access (e.g. a tunnel container).
     ports:
-      - "127.0.0.1:${PORT:-8787}:8787"
+      - "${BIND:-127.0.0.1}:${PORT:-8787}:8787"
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
