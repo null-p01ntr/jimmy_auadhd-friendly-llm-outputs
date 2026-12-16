@@ -18,6 +18,45 @@ flowchart LR
 
 ---
 
+## Use it with Claude (hosted, ready to use)
+
+Public, token-free, read-only. Nothing to install.
+
+| What | URL |
+| :--- | :--- |
+| **MCP** | `https://jimmy-auadhd-formatter.dogac-seyhan.workers.dev/mcp` |
+| Rules (copy and paste) | `https://jimmy-auadhd-formatter.dogac-seyhan.workers.dev/rules` |
+
+**1. Add the connector**
+
+| Where | Steps |
+| :--- | :--- |
+| claude.ai / desktop | Settings, **Connectors**, **Add custom connector**. Name it `Jimmy`, paste the MCP URL. No auth. |
+| Claude Code | `claude mcp add --transport http jimmy https://jimmy-auadhd-formatter.dogac-seyhan.workers.dev/mcp` (add `--scope user` for every project) |
+
+**2. Add it to your Claude instructions**
+
+A connector only makes the tools available; the model may not call them. Paste this into Settings, **Profile** (personal preferences), a Project's instructions, or `CLAUDE.md`:
+
+```markdown
+At the start of every session, call the Jimmy connector tool get_format_rules and follow it for every reply.
+
+## Output Format Rules (AuADHD-friendly)
+- Never write paragraphs longer than 2 sentences.
+- Prefer bullet lists, compact tables, and Mermaid diagrams over prose.
+- Put file paths and symbols in **bold code**.
+- Separate distinct sections with `---`.
+- Do not dump full unchanged files; use short diffs.
+- End implementation turns with one concrete hands-on check.
+- Offer at most 2-3 choices, with a default.
+- Define any jargon in one plain sentence plus an example.
+- Multi-step builds: one step at a time, then wait for "next".
+```
+
+**3. Test it:** start a new chat and ask "Design a small login feature." You should get a goal, a diagram, a list of changes and one next step, with no long paragraphs.
+
+---
+
 ## Pick a mode
 
 | Mode | Auth | Where | Command |
