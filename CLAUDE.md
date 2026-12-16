@@ -10,8 +10,9 @@ Serves an AuADHD-friendly output-format rules block and 4 scaffold templates to 
 | Typecheck | `npm run typecheck` |
 | Run (open) | `npm start` |
 | Run (token) | `TOKEN=<16+ chars> npm start` |
-| Docker | `docker compose up -d --build` (unverified) |
-| Worker | `npm run worker:deploy` (unverified) |
+| Docker | `docker compose up -d --build` |
+| Worker (local) | `npx wrangler dev` |
+| Worker deploy | `npm run worker:deploy` (needs `wrangler login`, unverified) |
 
 ## Architecture
 - `src/core/rules.ts` is the product text. `src/core/mcp.ts` is the stateless JSON-RPC handler. `src/core/app.ts` is the Hono app (auth, rate limit, routes).
