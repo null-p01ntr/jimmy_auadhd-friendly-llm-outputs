@@ -1,4 +1,4 @@
-name = "jimmy-auadhd-formatter"
+name = "jimmy-auadhd-friendly-llm-outputs"
 main = "src/worker.ts"
 compatibility_date = "2025-01-01"
 # Token-free by design: serves public, read-only text. See docs/decisions/0005-token-modes.md
