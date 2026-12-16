@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/jimmy-logo.png" alt="Jimmy logo" width="140">
+  <img src="assets/brand/jimmy-hair.png" alt="Jimmy" width="140">
 </p>
 
 # Jimmy - AuADHD Friendly Output Formatter
@@ -92,5 +92,5 @@ MIT
 ---
 
 <p align="center">
-  <img src="assets/brand/jimmy-logo.png" alt="Jimmy logo" width="64">
+  <img src="assets/brand/neutron.png" alt="Neutron" width="64">
 </p>
