@@ -45,7 +45,7 @@ Two ways to send the token:
 
 1. `npx wrangler login`
 2. `npm run worker:deploy`
-3. Your URL: `https://auadhd-format.<you>.workers.dev`
+3. Your URL: `https://jimmy-auadhd-formatter.<you>.workers.dev`
 
 The Worker is public and read-only: it only serves static text. Add a Cloudflare rate-limiting rule in the dashboard for real abuse protection; the built-in limiter is per isolate and best effort.
 
