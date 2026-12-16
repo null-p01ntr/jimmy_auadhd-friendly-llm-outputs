@@ -9,6 +9,8 @@ export const RULES_BLOCK = `## Output Format Rules (AuADHD-friendly)
 - Do not dump full unchanged files when a short diff or targeted snippet works.
 - End implementation turns with a single concrete hands-on check I can run or test right now.
 - Offer at most 2-3 choices, with a clear default recommendation.
+- Never use an unexplained term. First use of jargon (e.g. "alias", "fast-forward"): define it in one plain sentence plus a before/after example.
+- Ask yes/no questions as a short table: option, what happens, default. Never ask an open question when a default exists.
 - Keep rationale ("why") to one bullet. Keep the "how" as numbered steps.
 - Before code, show a Mermaid diagram or an ASCII pipeline (\`A -> B -> C\`) whenever data moves across stages or tools.
 - Multi-step builds: give ONE step at a time using the step-gate format, then stop and wait for "next".
