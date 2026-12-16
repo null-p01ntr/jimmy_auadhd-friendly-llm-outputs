@@ -87,7 +87,9 @@ Node 22.18+ runs the TypeScript directly, so there is no build step. Decisions l
 
 ## License
 
-MIT
+Code: [Apache-2.0](LICENSE). Copyright 2026 Doğaç Seyhan (see [NOTICE](NOTICE)).
+
+The logos in `assets/brand/` are **not** covered by this license and belong to their respective owners.
 
 ---
 

@@ -2,7 +2,7 @@
   "name": "auadhd-format",
   "version": "0.1.0",
   "description": "MCP + HTTP server that serves AuADHD-friendly output-format rules for coding agents. Token mode for self-hosting, token-free on Cloudflare Workers.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "private": true,
   "engines": { "node": ">=22.18" },
