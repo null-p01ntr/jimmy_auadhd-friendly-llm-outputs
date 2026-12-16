@@ -1,5 +1,5 @@
 // Runtime-agnostic Hono app. Used by Node (src/node.ts) and Workers (src/worker.ts).
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { handleRpc } from "./mcp.ts";
 import { RULES_BLOCK, TEMPLATES, TEMPLATE_NAMES } from "./rules.ts";
 
@@ -27,7 +27,8 @@ async function tokenMatches(given: string, expected: string): Promise<boolean> {
 }
 
 const PATH_TOKEN = /^\/t\/([^/]+)(\/.*)?$/;
-export const redactPath = (p: string) => p.replace(/^\/t\/[^/]+/, "/t/***");
+const MCP_TOKEN = /^\/mcp\/([^/]+)$/; // alias: /mcp/<token>
+export const redactPath = (p: string) => p.replace(/^\/t\/[^/]+/, "/t/***").replace(/^\/mcp\/[^/]+$/, "/mcp/***");
 
 export function createApp(opts: AppOptions = {}) {
   const { token, log } = opts;
@@ -47,7 +48,7 @@ export function createApp(opts: AppOptions = {}) {
   root.use("*", async (c, next) => {
     const path = new URL(c.req.url).pathname;
     if (!token || path === "/health") return next();
-    const m = path.match(PATH_TOKEN);
+    const m = path.match(PATH_TOKEN) ?? path.match(MCP_TOKEN);
     const bearer = c.req.header("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
     const given = m?.[1] ?? bearer ?? "";
     if (!given || !(await tokenMatches(decodeURIComponent(given), token))) {
@@ -85,7 +86,7 @@ export function createApp(opts: AppOptions = {}) {
     return c.text(TEMPLATES[n].body, 200, { "content-type": "text/markdown; charset=utf-8" });
   });
   api.get("/mcp", (c) => c.json({ error: "use POST with a JSON-RPC body" }, 405, { allow: "POST" }));
-  api.post("/mcp", async (c) => {
+  const mcpHandler = async (c: Context) => {
     let body: unknown;
     try {
       body = await c.req.json();
@@ -99,8 +100,11 @@ export function createApp(opts: AppOptions = {}) {
     }
     const res = handleRpc((body ?? {}) as Parameters<typeof handleRpc>[0]);
     return res ? c.json(res) : c.body(null, 202);
-  });
+  };
+  api.post("/mcp", mcpHandler);
 
+  root.post("/mcp/:token", mcpHandler); // alias, token checked by the auth middleware
+  root.get("/mcp/:token", (c) => c.json({ error: "use POST with a JSON-RPC body" }, 405, { allow: "POST" }));
   root.route("/", api);
   root.route("/t/:token", api);
   root.notFound((c) => c.json({ error: "not_found" }, 404));

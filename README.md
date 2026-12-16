@@ -36,7 +36,7 @@ flowchart LR
 
 Two ways to send the token:
 
-* **URL:** `/t/<TOKEN>/mcp` (for clients that only take a URL).
+* **URL:** `/mcp/<TOKEN>` or `/t/<TOKEN>/mcp` (for clients that only take a URL). The first shape also fits a tunnel path rule like `^/mcp/[A-Za-z0-9_-]+$`.
 * **Header:** `Authorization: Bearer <TOKEN>` (preferred; headers don't land in URL logs).
 
 > Path tokens can leak via proxy logs and browser history. Use a long random token and rotate it (about every 90 days). This server never logs the token.

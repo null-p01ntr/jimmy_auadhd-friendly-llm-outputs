@@ -60,6 +60,15 @@ test("token: correct path token and bearer header both work", async () => {
   assert.deepEqual(j.result, {});
 });
 
+test("alias: /mcp/<token> works, wrong token is 401, bare /mcp needs auth", async () => {
+  const ok = await (await rpc(locked, { jsonrpc: "2.0", id: 1, method: "ping" }, `/mcp/${TOKEN}`)).json();
+  assert.deepEqual(ok.result, {});
+  assert.equal((await rpc(locked, { jsonrpc: "2.0", id: 1, method: "ping" }, "/mcp/wrong")).status, 401);
+  assert.equal((await rpc(locked, { jsonrpc: "2.0", id: 1, method: "ping" }, "/mcp")).status, 401);
+  assert.equal(redactPath(`/mcp/${TOKEN}`), "/mcp/***");
+  assert.match(`/mcp/${TOKEN}`, /^\/mcp\/[A-Za-z0-9_-]+$/); // the tunnel path regex
+});
+
 // --- guardrails ---
 test("log: token is redacted", async () => {
   assert.equal(redactPath(`/t/${TOKEN}/mcp`), "/t/***/mcp");
