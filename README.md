@@ -42,7 +42,7 @@ flowchart LR
 
 Two ways to send the token:
 
-* **URL:** `/mcp/<TOKEN>` or `/t/<TOKEN>/mcp` (for clients that only take a URL). The first shape also fits a tunnel path rule like `^/mcp/[A-Za-z0-9_-]+$`.
+* **URL:** `/mcp/<TOKEN>` or `/t/<TOKEN>/mcp` (for clients that only take a URL).
 * **Header:** `Authorization: Bearer <TOKEN>` (preferred; headers don't land in URL logs).
 
 > Path tokens can leak via proxy logs and browser history. Use a long random token and rotate it (about every 90 days). This server never logs the token.
@@ -71,10 +71,6 @@ The Worker is public and read-only: it only serves static text. Add a Cloudflare
 | `GET /health` | `{"ok":true}` (always open) |
 
 Templates: `delta_spec`, `step_gate`, `state_table`, `debug_report`.
-
-## Brand
-
-The server advertises an icon in its MCP `serverInfo` (embedded PNG, `assets/brand/`). Clients that support MCP icons show it next to the server name.
 
 ## Develop
 
