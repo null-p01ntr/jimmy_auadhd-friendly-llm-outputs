@@ -1,0 +1,16 @@
+services:
+  auadhd-format:
+    build: .
+    restart: unless-stopped
+    environment:
+      TOKEN: ${TOKEN:-}          # empty = open mode. Set in .env (never commit it).
+      RATE_LIMIT: ${RATE_LIMIT:-60}
+    # Bound to localhost by default. Change to "8787:8787" for LAN access.
+    ports:
+      - "127.0.0.1:${PORT:-8787}:8787"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "2" }   # small logs: this may live on an SD card
