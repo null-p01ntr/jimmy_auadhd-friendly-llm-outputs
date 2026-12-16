@@ -66,6 +66,10 @@ The Worker is public and read-only: it only serves static text. Add a Cloudflare
 
 Templates: `delta_spec`, `step_gate`, `state_table`, `debug_report`.
 
+## Brand
+
+The server advertises an icon in its MCP `serverInfo` (embedded PNG, `assets/brand/`). Clients that support MCP icons show it next to the server name.
+
 ## Develop
 
 | Task | Command |

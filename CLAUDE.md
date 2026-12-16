@@ -17,6 +17,7 @@ Serves an AuADHD-friendly output-format rules block and 4 scaffold templates to 
 ## Architecture
 - `src/core/rules.ts` is the product text. `src/core/mcp.ts` is the stateless JSON-RPC handler. `src/core/app.ts` is the Hono app (auth, rate limit, routes).
 - `src/node.ts` and `src/worker.ts` are thin entry points. No build step: Node runs the `.ts` directly.
+- Brand icon: `assets/brand/icon-source.jpg` (original), `icon-128.png` is embedded as a data URI in `src/core/icon.ts` (a data URI passes the tunnel path rule; a separate icon URL would not).
 - Decisions: `docs/decisions/`.
 
 ## Rules

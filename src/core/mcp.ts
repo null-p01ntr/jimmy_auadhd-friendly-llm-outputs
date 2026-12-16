@@ -1,4 +1,5 @@
 // Minimal stateless MCP (JSON-RPC 2.0 over HTTP POST). Three read-only tools.
+import { ICON_DATA_URI } from "./icon.ts";
 import { RULES_BLOCK, TEMPLATES, TEMPLATE_NAMES } from "./rules.ts";
 
 type Json = Record<string, unknown>;
@@ -69,7 +70,12 @@ export function handleRpc(req: RpcRequest): RpcResponse | null {
       return ok({
         protocolVersion: PROTOCOL,
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "auadhd-format", version: "0.1.0" },
+        serverInfo: {
+          name: "auadhd-format",
+          title: "Jimmy: AuADHD-friendly output",
+          version: "0.1.0",
+          icons: [{ src: ICON_DATA_URI, mimeType: "image/png", sizes: ["128x128"] }],
+        },
         instructions: "Call get_format_rules first and follow the returned rules in every reply.",
       });
     case "ping":

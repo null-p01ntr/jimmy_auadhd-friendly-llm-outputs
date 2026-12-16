@@ -43,6 +43,14 @@ test("open: notification gets 202, bad JSON gets 400, unknown method gets -32601
   assert.equal(j.error.code, -32601);
 });
 
+test("open: initialize carries the brand icon as a PNG data URI", async () => {
+  const init = await (await rpc(open, { jsonrpc: "2.0", id: 1, method: "initialize" })).json();
+  const icon = init.result.serverInfo.icons[0];
+  assert.match(icon.src, /^data:image\/png;base64,[A-Za-z0-9+/=]+$/);
+  assert.equal(icon.mimeType, "image/png");
+  assert.ok(icon.src.length < 8000); // keeps initialize small
+});
+
 // --- token mode ---
 test("token: no token is 401, /health stays open", async () => {
   assert.equal((await locked.request("/rules")).status, 401);
