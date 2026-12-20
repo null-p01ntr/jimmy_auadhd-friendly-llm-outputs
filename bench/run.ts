@@ -1,6 +1,11 @@
 // Token benchmark: plain vs Jimmy rules block. Run outside the server (ADR 0001).
-// Usage: ANTHROPIC_API_KEY=... node bench/run.ts [--runs 3] [--model claude-sonnet-5-5] [--dry]
-import { writeFileSync } from "node:fs";
+// Usage: node bench/run.ts [--backend cli|api] [--runs 3] [--model claude-sonnet-5-5] [--dry]
+// cli (default): uses `claude -p`, so it runs on your Claude plan limits, no API key.
+// api: needs ANTHROPIC_API_KEY.
+import { writeFileSync, mkdtempSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { RULES_BLOCK } from "../src/core/rules.ts";
 import { PROMPTS } from "./prompts.ts";
 
@@ -8,6 +13,9 @@ const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); retur
 const RUNS = Number(arg("--runs", "3"));
 const MODEL = arg("--model", "claude-sonnet-5-5");
 const DRY = process.argv.includes("--dry");
+const BACKEND = arg("--backend", "cli");
+const BASE_SYSTEM = "You are a helpful assistant.";
+const CWD = mkdtempSync(join(tmpdir(), "jimmy-bench-")); // empty dir: no CLAUDE.md leaks in
 const BASE = process.env.ANTHROPIC_BASE_URL ?? "https://api.anthropic.com";
 const KEY = process.env.ANTHROPIC_API_KEY ?? "";
 
@@ -15,6 +23,15 @@ type Res = { inTok: number; outTok: number; text: string };
 
 async function ask(prompt: string, system?: string): Promise<Res> {
   if (DRY) return { inTok: 10 + (system?.length ?? 0) / 4, outTok: 100, text: "- a\n- b\n\n| x | y |\n| - | - |" };
+  if (BACKEND === "cli") {
+    // Same bare setup for both arms; only the system prompt differs. Input counts include cache reads/writes.
+    const a = ["-p", prompt, "--output-format", "json", "--model", MODEL, "--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--setting-sources", "", "--system-prompt", system ? `${BASE_SYSTEM}\n\n${system}` : BASE_SYSTEM];
+    const o = spawnSync("claude", a, { cwd: CWD, encoding: "utf8", timeout: 180000 });
+    if (o.status !== 0) throw new Error(`claude exit ${o.status}`);
+    const j = JSON.parse(o.stdout);
+    const u = j.usage;
+    return { inTok: u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0), outTok: u.output_tokens, text: j.result ?? "" };
+  }
   const r = await fetch(`${BASE}/v1/messages`, {
     method: "POST",
     headers: { "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": KEY },
