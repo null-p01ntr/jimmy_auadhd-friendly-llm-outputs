@@ -18,6 +18,25 @@ flowchart LR
 
 ---
 
+## Why visual blocks
+
+Built for people who think in pictures and structure, and who lose the thread in long prose (AuADHD, but anyone who skims benefits).
+
+| Plain answer | Jimmy answer | Why it helps visual learners |
+| :--- | :--- | :--- |
+| Long paragraphs | 2 sentences max | Less to hold in your head before the point lands |
+| Prose explaining data flow | Mermaid diagram first | You see the shape before the details |
+| Lists buried in sentences | Bullets and compact tables | Scan and compare at a glance |
+| One big wall of text | Sections split by `---` | Clear places to stop, rest and resume |
+| Full multi-step walkthrough | One step, then "next" | One thing at a time, no overwhelm |
+| Open questions | Yes/no table with a default | Decide fast, no blank-page stall |
+| Unexplained jargon | One-line definition plus example | No stopping to look terms up |
+| Paths and symbols in running text | **Bold code** | Easy to spot and copy |
+
+Design rationale, not a clinical claim: these are formatting choices that make answers easier to scan.
+
+---
+
 ## Use it with Claude (hosted, ready to use)
 
 Public, token-free, read-only. Nothing to install.
