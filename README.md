@@ -111,6 +111,30 @@ The Worker is public and read-only: it only serves static text. Add a Cloudflare
 
 Templates: `delta_spec`, `step_gate`, `state_table`, `debug_report`.
 
+## Token cost (measured)
+
+Jimmy is built for **scannability, not token savings**. Measured honestly, it costs more tokens on most tasks.
+
+Setup: `claude-sonnet-5-5`, 12 prompts x 3 runs, same bare setup for both arms (no tools, no `CLAUDE.md`); only the system prompt differs. Full table and method: [`bench/results.md`](bench/results.md). Re-run with `node bench/run.ts`.
+
+| Metric (average per reply) | Plain | Jimmy | Change |
+| :--- | ---: | ---: | ---: |
+| Input tokens (rules block adds about 490) | 1194 | 1682 | +41% |
+| Output tokens | 1541 | 1702 | +10% |
+| Input + output | 2735 | 3385 | +24% |
+| Longest paragraph (sentences) | 2.1 | 1.0 | -50% |
+| Bullets, table rows and diagrams | 14.7 | 24.3 | +65% |
+
+What this means:
+
+* **Median output change is about +48%.** Explanations, reviews and yes/no decisions grow the most, because tables and diagrams cost tokens.
+* **Multi-step builds shrink by 41-61%.** The step-gate rule gives one step, then stops.
+* **The rules block is a fixed cost** of about 490 input tokens per session, and it can be prompt-cached.
+* **The rules hold.** Jimmy replies never had a paragraph longer than 2 sentences; plain replies reached 3.
+* Small sample (3 runs per prompt), so treat single rows as noisy.
+
+---
+
 ## Develop
 
 | Task | Command |
